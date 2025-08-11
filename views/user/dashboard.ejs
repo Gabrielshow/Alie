@@ -1,0 +1,86 @@
+<%- include('../partials/head', { title: 'User Dashboard' }) %>
+<%- include('../partials/navbar') %>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<div class="container py-5">
+  <!-- Welcome Card -->
+  <div class="card shadow mb-4">
+    <div class="card-body text-center">
+      <h2 class="mb-2">Welcome, <%= user?.name || 'Guest' %> 👋</h2>
+      <p class="text-muted">Manage appointments, view medical history, and take control of your health.</p>
+    </div>
+  </div>
+
+  <!-- Health Details Cards -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-6">
+      <div class="card border-start border-primary border-4 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">🩺 Health Summary</h5>
+          <p><strong>Age:</strong> <%= user.age || 'N/A' %></p>
+          <p><strong>Gender:</strong> <%= user.gender || 'N/A' %></p>
+          <p><strong>Blood Group:</strong> <%= user.bloodGroup || 'N/A' %></p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card border-start border-success border-4 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">📋 Medical History</h5>
+          <p><%= user.medicalHistory || 'No medical history added yet.' %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medical History Form -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">✍️ Update Medical History</h5>
+      <form action="/user/medical-history" method="POST">
+        <div class="mb-3">
+          <textarea name="history" rows="4" class="form-control" placeholder="Enter or update your medical history..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-outline-primary">Save History</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Book Appointment Section -->
+<div class="card shadow mt-4">
+  <div class="card-body">
+    <h5 class="card-title">📅 Book an Appointment</h5>
+    <form action="/user/book" method="POST">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Select Doctor</label>
+          <select name="doctorId" class="form-select" required>
+            <% doctors.forEach(doc => { %>
+              <option value="<%= doc._id %>"><%= doc.name %> - <%= doc.specialization %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Appointment Date & Time</label>
+          <input id="appointmentDate" name="appointmentDate" class="form-control" placeholder="Choose date and time" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Reason</label>
+          <input type="text" name="reason" class="form-control" placeholder="Reason for visit" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary mt-3">Book Appointment</button>
+    </form>
+  </div>
+</div>
+
+<!-- Flatpickr Script -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+  flatpickr("#appointmentDate", {
+    enableTime: true,
+    minDate: "today",
+    dateFormat: "Y-m-d H:i",
+  });
+</script>
+<%- include('../partials/footer') %>

@@ -1,0 +1,14 @@
+<div class="container my-5">
+  <div class="card shadow-sm">
+    <% if (blog.imageUrl) { %>
+      <img src="<%= blog.imageUrl %>" class="card-img-top img-fluid" alt="<%= blog.title %>">
+    <% } %>
+    <div class="card-body">
+      <h1 class="card-title mb-3"><%= blog.title %></h1>
+      <p class="card-text"><%= blog.content %></p>
+    </div>
+    <div class="card-footer text-muted">
+      Written by <strong><%= blog.createdBy.name %></strong> on <%= blog.createdAt.toLocaleDateString() %>
+    </div>
+  </div>
+</div>

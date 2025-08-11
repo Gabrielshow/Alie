@@ -1,0 +1,32 @@
+{
+	"welcome": "Welcome to MedCare",
+	"login": "Login",
+	"register": "Register",
+	"email": "Email",
+	"password": "Password",
+	"Welcome to HospitalConnect 🏥": "Welcome to HospitalConnect 🏥",
+	"Book appointments, track medical history, and manage health easily.": "Book appointments, track medical history, and manage health easily.",
+	"Book an Appointment": "Book an Appointment",
+	"Our Services": "Our Services",
+	"Easy Booking": "Easy Booking",
+	"Schedule with top doctors, track instantly.": "Schedule with top doctors, track instantly.",
+	"Medical Records": "Medical Records",
+	"Access your full health history, securely.": "Access your full health history, securely.",
+	"Privacy & Security": "Privacy & Security",
+	"End-to-end encryption and secure login.": "End-to-end encryption and secure login.",
+	"Platform Stats": "Platform Stats",
+	"Appointments Booked": "Appointments Booked",
+	"Patient Satisfaction": "Patient Satisfaction",
+	"Verified Doctors": "Verified Doctors",
+	"What Our Users Say": "What Our Users Say",
+	"This platform made seeing a doctor faster than ever": {
+		" 5 stars!": "This platform made seeing a doctor faster than ever. 5 stars!"
+	},
+	"I could track all my health records and prescriptions in one place.": "I could track all my health records and prescriptions in one place.",
+	"All rights reserved.": "All rights reserved.",
+	"Don't have an account?": "Don't have an account?",
+	"Register": "Register",
+	"name": "name",
+	"Already have an account?": "Already have an account?",
+	"Login": "Login"
+}

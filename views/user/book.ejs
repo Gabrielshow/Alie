@@ -1,0 +1,15 @@
+<% layout('layout') -%>
+<h1>Book Appointment</h1>
+<form action="/user/book" method="POST">
+    <label for="doctorId">Select Doctor:</label>
+    <select name="doctorId" required>
+        <% doctors.forEach(doc => { %>
+            <option value="<%= doc._id %>"><%= doc.name %> - <%= doc.specialization %></option>
+        <% }) %>
+    </select><br/>
+    <label for="appointmentDate">Appointment Date:</label>
+    <input type="datetime-local" name="appointmentDate" required /><br/>
+    <label for="reason">Reason:</label>
+    <input type="text" name="reason" /><br/>
+    <button type="submit">Book</button>
+</form>

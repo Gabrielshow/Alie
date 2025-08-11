@@ -1,0 +1,27 @@
+<%- include('../../partials/head', { title: 'Edit Blog' }) %>
+<%- include('../../partials/navbar') %>
+
+<div class="container py-5">
+  <h2>Edit Blog</h2>
+  <form action="/blogs/<%= blog._id %>?_method=PUT" method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input name="title" class="form-control" value="<%= blog.title %>" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Content</label>
+      <textarea name="content" rows="5" class="form-control" required><%= blog.content %></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Update Image</label>
+      <input type="file" name="image" class="form-control" />
+      <% if (blog.imageUrl) { %>
+        <img src="<%= blog.imageUrl %>" alt="Blog" class="img-thumbnail mt-2" width="150" />
+      <% } %>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a href="/admin/blogs" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+
+<%- include('../../partials/footer') %>
